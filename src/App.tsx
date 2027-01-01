@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Heart, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Menu, X } from 'lucide-react'
 import AgentArchive from './components/AgentArchive'
 import DuoRoom from './components/DuoRoom'
 import MoodRoom from './components/MoodRoom'
