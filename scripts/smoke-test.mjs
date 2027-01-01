@@ -5,45 +5,120 @@ const baseUrl = origin + '/-/'
 const failures = []
 const browser = await chromium.launch({ headless: true })
 
-try {
-  const page = await browser.newPage()
-  page.on('pageerror', error => failures.push(`Runtime error: ${error.message}`))
+function recordBrowserErrors(page) {
+  page.on('pageerror', error => failures.push('Runtime error: ' + error.message))
   page.on('console', message => {
     if (message.type() === 'error') {
       const location = message.location()
       if (!location.url || location.url.startsWith(origin)) {
-        failures.push(`Console error: ${message.text()}`)
+        failures.push('Console error: ' + message.text())
       }
     }
   })
   page.on('response', response => {
     if (response.url().startsWith(origin) && response.status() >= 400) {
-      failures.push(`HTTP ${response.status()}: ${response.url()}`)
+      failures.push('HTTP ' + response.status() + ': ' + response.url())
     }
   })
   page.on('requestfailed', request => {
     if (request.url().startsWith(origin)) {
-      failures.push(`Request failed: ${request.url()} — ${request.failure()?.errorText ?? 'unknown'}`)
+      failures.push('Request failed: ' + request.url() + ' — ' + (request.failure()?.errorText ?? 'unknown'))
     }
   })
+}
+
+async function assertImageLoaded(page, selector, label) {
+  await page.waitForFunction(sel => {
+    const image = document.querySelector(sel)
+    return !!image && image.complete && image.naturalWidth > 0
+  }, selector, { timeout: 15000 }).catch(() => {
+    throw new Error('Image did not load: ' + label)
+  })
+}
+
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
+  recordBrowserErrors(page)
 
   const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded' })
   if (!response || !response.ok()) {
-    throw new Error(`Preview page did not load successfully: ${response?.status() ?? 'no response'}`)
+    throw new Error('Preview page did not load: ' + (response?.status() ?? 'no response'))
   }
 
   await page.locator('#root .intro').waitFor({ state: 'visible', timeout: 15000 })
   await page.locator('.enter-button').click()
   await page.locator('.hero-main').waitFor({ state: 'visible', timeout: 10000 })
-  for (const selector of ['#agents', '#story', '#duo', '#mood', '#music', '#letter']) {
+  for (const selector of ['#cute', '#agents', '#duo', '#mood', '#music', '#letter']) {
     await page.locator(selector).waitFor({ state: 'attached', timeout: 5000 })
   }
+  if (await page.locator('#story').count()) throw new Error('The removed Story Archive section is still present.')
+  if (await page.locator('a[href="#story"]').count()) throw new Error('Navigation still points to the removed Story Archive.')
 
-  if (failures.length) {
-    throw new Error(failures.join('\n'))
+  await assertImageLoaded(page, '.hero-art img', 'hero JETT portrait')
+  const agentNames = ['FADE', 'JETT', 'OMEN', 'REYNA', 'SAGE']
+  for (let i = 0; i < agentNames.length; i++) {
+    await page.locator('.agent-tab').nth(i).click()
+    await page.locator('.agent-copy h3').waitFor()
+    const currentName = await page.locator('.agent-copy h3').textContent()
+    if (currentName?.trim() !== agentNames[i]) throw new Error('Agent switch failed for ' + agentNames[i])
+    await assertImageLoaded(page, '.agent-art img', agentNames[i] + ' portrait')
   }
 
-  console.log('PASS: React mounted, intro interaction worked, all main sections rendered, and no same-origin asset/network or browser runtime errors were detected.')
+  await assertImageLoaded(page, '.duo-sage img', 'SAGE duo portrait')
+  await assertImageLoaded(page, '.duo-jett img', 'JETT duo portrait')
+  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
+  await page.getByRole('button', { name: /直接衝出去/ }).click()
+  await page.getByRole('button', { name: /再開一局/ }).waitFor()
+  await page.getByRole('button', { name: /再開一局/ }).click()
+  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
+  await page.getByRole('button', { name: /叫 CHAMBER 架槍/ }).click()
+  await page.getByRole('button', { name: /再開一局/ }).waitFor()
+
+  await page.getByRole('button', { name: /今天很開心/ }).click()
+  const firstMoodNote = await page.locator('.mood-note p').textContent()
+  await page.getByRole('button', { name: /再給我一句/ }).click()
+  await page.waitForFunction(previous => document.querySelector('.mood-note p')?.textContent !== previous, firstMoodNote)
+
+  await page.getByRole('button', { name: /開啟 Spotify 播放器/ }).click()
+  await page.locator('.spotify-embed iframe').waitFor({ state: 'visible' })
+  await page.getByRole('button', { name: /收起播放器/ }).click()
+  if (await page.locator('.spotify-embed iframe').count()) throw new Error('Spotify iframe did not close.')
+
+  await page.getByRole('button', { name: /慢慢打開/ }).click()
+  await page.locator('.letter-body').waitFor({ state: 'visible' })
+
+  await page.keyboard.press('x')
+  await page.keyboard.press('x')
+  await page.keyboard.press('x')
+  await page.getByRole('dialog').waitFor({ state: 'visible' })
+  await page.getByRole('dialog').locator('h2').click()
+  if (!(await page.getByRole('dialog').isVisible())) throw new Error('Clicking the secret reveal content incorrectly closed the easter egg.')
+  await page.getByRole('button', { name: /關閉彩蛋/ }).click()
+  if (await page.getByRole('dialog').count()) throw new Error('Easter egg close action failed.')
+
+  if (failures.length) throw new Error(failures.join('\n'))
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  recordBrowserErrors(mobile)
+  await mobile.goto(baseUrl, { waitUntil: 'domcontentloaded' })
+  await mobile.locator('.enter-button').click()
+  await mobile.locator('.hero-main').waitFor({ state: 'visible' })
+  await mobile.locator('.menu-toggle').click()
+  if (!(await mobile.locator('.site-header nav').evaluate(node => node.classList.contains('nav-open')))) {
+    throw new Error('Mobile navigation did not open.')
+  }
+  await mobile.getByRole('link', { name: '雙排現場' }).click()
+  if (await mobile.locator('.site-header nav').evaluate(node => node.classList.contains('nav-open'))) {
+    throw new Error('Mobile navigation did not close after selecting a section.')
+  }
+  const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+  if (overflow) throw new Error('Horizontal overflow detected at 390px viewport width.')
+  if (!await mobile.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    throw new Error('Reduced-motion preference was not respected by the browser context.')
+  }
+
+  if (failures.length) throw new Error(failures.join('\n'))
+  console.log('PASS: React render, removed Story Archive, all five agent images and switching, duo branches, mood notes, Spotify toggle, letter, easter egg, mobile navigation/layout, reduced-motion preference, and same-origin browser/network checks.')
 } finally {
   await browser.close()
 }
