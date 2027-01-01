@@ -1,0 +1,10 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Disc3, ExternalLink, Volume2 } from 'lucide-react'
+import SectionTitle from './SectionTitle'
+export default function MusicRoom(){const [show,setShow]=useState(false),[volume,setVolume]=useState(65)
+ return <section id="music" className="content-section music-section"><SectionTitle index="07" eyebrow="LISTENING ROOM" title="XXXTENTACION." note="一個留給音樂的暗色角落。播放由妳決定，不會自動開始。"/>
+ <div className="music-console"><div className="album-side"><motion.div className="vinyl" animate={show?{rotate:360}:{rotate:0}} transition={show?{duration:7,repeat:Infinity,ease:'linear'}:{duration:.4}}><div className="vinyl-label">?</div></motion.div><div className="album-caption">MOOD / AFTER HOURS</div></div><div className="track-side"><span className="micro">NOW IN THE ROOM</span><h3>MOONLIGHT</h3><p className="artist">XXXTENTACION</p><div className="track-rule"/><div className="track-state"><span className={show?'playing-dot':''}/> {show?'PLAYER EMBED OPEN':'READY WHEN YOU ARE'}</div><button className="red-button" onClick={()=>setShow(v=>!v)}>{show?'收起播放器':'開啟官方播放器'}　↗</button><div className="volume-note"><Volume2 size={15}/><input aria-label="裝飾用音量偏好" type="range" min="0" max="100" value={volume} onChange={e=>setVolume(Number(e.target.value))}/><span>{volume}%</span></div><p className="embed-note">音量滑桿是介面示意；實際播放音量請使用 Spotify 播放器控制。</p><a className="external-link" href="https://open.spotify.com/search/XXXTENTACION%20MOONLIGHT" target="_blank" rel="noreferrer">在 Spotify 尋找歌曲 <ExternalLink size={13}/></a></div></div>
+ {show&&<motion.div className="spotify-embed" initial={{opacity:0,y:12}} animate={{opacity:1,y:0}}><iframe title="Spotify search for XXXTENTACION Moonlight" src="https://open.spotify.com/embed/search/XXXTENTACION%20MOONLIGHT?utm_source=generator" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/></motion.div>}
+ </section>
+}
