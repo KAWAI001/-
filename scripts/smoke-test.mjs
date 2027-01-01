@@ -48,7 +48,7 @@ try {
   await page.locator('#root .intro').waitFor({ state: 'visible', timeout: 15000 })
   await page.locator('.enter-button').click()
   await page.locator('.hero-main').waitFor({ state: 'visible', timeout: 10000 })
-  for (const selector of ['#cute', '#agents', '#duo', '#mood', '#music', '#letter']) {
+  for (const selector of ['#cute', '#agents', '#mood', '#music', '#letter']) {
     await page.locator(selector).waitFor({ state: 'attached', timeout: 5000 })
   }
   if (await page.locator('#story').count()) throw new Error('The removed Story Archive section is still present.')
@@ -66,21 +66,6 @@ try {
     await page.waitForFunction(name => document.querySelector('.agent-copy h3')?.textContent?.trim() === name, agentNames[i], { timeout: 7000 })
     await assertImageLoaded(page, '.agent-art img', agentNames[i] + ' portrait')
   }
-
-  await page.locator('.duo-sage img').scrollIntoViewIfNeeded()
-  await assertImageLoaded(page, '.duo-sage img', 'SAGE duo portrait')
-  await assertImageLoaded(page, '.duo-jett img', 'JETT duo portrait')
-  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /保證不再亂跑/ }).click()
-  await page.getByRole('button', { name: /再開一局/ }).waitFor()
-  await page.getByRole('button', { name: /再開一局/ }).click()
-  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /請 CHAMBER 幫忙打圓場/ }).click()
-  await page.getByRole('button', { name: /再開一局/ }).waitFor()
-  await page.getByRole('button', { name: /再開一局/ }).click()
-  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /先跟 SAGE 道歉/ }).click()
-  await page.getByRole('button', { name: /再開一局/ }).waitFor()
 
   await page.getByRole('button', { name: /今天很開心/ }).click()
   const firstMoodNote = await page.locator('.mood-note p').textContent()
@@ -131,7 +116,7 @@ try {
   if (!(await mobile.locator('.site-header nav').evaluate(node => node.classList.contains('nav-open')))) {
     throw new Error('Mobile navigation did not open.')
   }
-  await mobile.getByRole('link', { name: '雙排現場' }).click()
+  await mobile.getByRole('link', { name: '特務' }).click()
   if (await mobile.locator('.site-header nav').evaluate(node => node.classList.contains('nav-open'))) {
     throw new Error('Mobile navigation did not close after selecting a section.')
   }
@@ -148,7 +133,7 @@ try {
   if (parseFloat(reducedDuration) > 0.001) throw new Error('Reduced-motion CSS did not shorten the easter egg animation.')
 
   if (failures.length) throw new Error(failures.join('\n'))
-  console.log('PASS: React render, removed Story Archive, all five agent images and switching, duo branches, mood notes, Spotify toggle, letter, easter egg, mobile navigation/layout, reduced-motion preference, and same-origin browser/network checks.')
+  console.log('PASS: React render, removed Story Archive, all five agent images and switching, mood notes, Spotify toggle, letter, easter egg, mobile navigation/layout, reduced-motion preference, and same-origin browser/network checks.')
 } finally {
   await browser.close()
 }

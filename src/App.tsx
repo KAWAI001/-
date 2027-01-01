@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Menu, X } from 'lucide-react'
 import AgentArchive from './components/AgentArchive'
-import DuoRoom from './components/DuoRoom'
 import MoodRoom from './components/MoodRoom'
 import MusicRoom from './components/MusicRoom'
 import FinalLetter from './components/FinalLetter'
 import SectionTitle from './components/SectionTitle'
 import { agents, praise } from './data'
 
-const nav = [['特務', '#agents'], ['雙排現場', '#duo'], ['心情', '#mood'], ['音樂', '#music'], ['留給妳', '#letter']]
+const nav = [['特務', '#agents'], ['心情', '#mood'], ['音樂', '#music'], ['留給妳', '#letter']]
 
 function Intro({ onEnter }: { onEnter: () => void }) {
   return (
@@ -144,7 +143,6 @@ export default function App() {
           <div className="content-wrap">
             <PraiseRoom />
             <AgentArchive />
-            <DuoRoom />
             <MoodRoom />
             <MusicRoom />
             <FinalLetter />
