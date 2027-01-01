@@ -17,7 +17,7 @@ function Intro({ onEnter }: { onEnter: () => void }) {
       <div className="intro-light" />
       <div className="intro-content">
         <p className="intro-overline">一個只留給妳的小地方</p>
-        <h1>TO.<br /><span>新帝</span></h1>
+        <h1>TO.<br /><span>陳欣蒂</span></h1>
         <p className="intro-sub">今天不必趕路。想逛多久，就逛多久。</p>
         <button className="enter-button" onClick={onEnter}>進來看看 <ArrowUpRight size={17} /></button>
         <p className="intro-foot">記得把一點溫柔，也留給自己。</p>
@@ -138,7 +138,7 @@ export default function App() {
               <img src={jett.image} alt="" fetchPriority="high" />
               <span className="hero-art-name">JETT</span>
             </div>
-            <div className="hero-bottom"><span>TO. CHEN XIN DI</span><span>SCROLL TO EXPLORE ↓</span></div>
+            <div className="hero-bottom"><span>TO. 陳欣蒂</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
           <div className="content-wrap">
             <PraiseRoom />
@@ -150,7 +150,7 @@ export default function App() {
           </div>
         </main>
         <footer className="site-footer">
-          <span>給新帝的一個小世界</span>
+          <span>給陳欣蒂的一個小世界</span>
           <button className="footer-heart" onClick={tapSecret} aria-label="隱藏彩蛋">♡</button>
           <span>希望妳今天也有一點好心情。</span>
         </footer>
