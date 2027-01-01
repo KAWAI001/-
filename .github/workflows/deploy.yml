@@ -1,15 +1,19 @@
-name: Deploy to GitHub Pages
+name: Build and deploy Vite site
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: vite-pages-deploy
   cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -18,30 +22,51 @@ jobs:
         run: |
           mkdir site
           curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/archive/refs/heads/main.tar.gz" | tar -xz --strip-components=1 -C site
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
+          cache-dependency-path: site/package.json
+
       - name: Install dependencies
         working-directory: site
         run: npm install
+
       - name: Build
         working-directory: site
         run: npm run build
-      - name: Configure GitHub Pages for Actions
-        env:
-          GH_TOKEN: ${{ github.token }}
+
+      - name: Verify Vite output and asset paths
+        working-directory: site
         run: |
-          curl -fsS -X PUT \
-            -H "Accept: application/vnd.github+json" \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/${GITHUB_REPOSITORY}/pages" \
-            -d '{"build_type":"workflow"}'
-      - name: Upload artifact
+          test -s dist/index.html
+          grep -Eq 'src="/-/assets/[^"]+\.js"' dist/index.html
+          grep -Eq 'href="/-/assets/[^"]+\.css"' dist/index.html
+          if grep -q '/src/main.tsx' dist/index.html; then
+            echo "Production HTML still points to the uncompiled TSX entry."
+            exit 1
+          fi
+          test -n "$(find dist/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
+          test -n "$(find dist/assets -maxdepth 1 -type f -name '*.css' -print -quit)"
+
+      - name: Install Chromium for browser smoke test
+        working-directory: site
+        run: npx playwright install --with-deps chromium
+
+      - name: Test React rendering, browser console, and local network
+        working-directory: site
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/vite-preview.log 2>&1 &
+          echo $! > /tmp/vite-preview.pid
+          node scripts/smoke-test.mjs
+
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
+
   deploy:
     environment:
       name: github-pages
