@@ -1,10 +1,52 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import SectionTitle from './SectionTitle'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { comfort } from '../data'
-const moods=Object.keys(comfort)
-export default function MoodRoom(){const [mood,setMood]=useState(''),[message,setMessage]=useState('選一個最接近現在的狀態。不用輸入任何文字。')
- const choose=(m:string)=>{setMood(m);const a=comfort[m];setMessage(a[Math.floor(Math.random()*a.length)])}
- return <section id="mood" className="content-section mood-section"><SectionTitle index="06" eyebrow="A QUIET PLACE" title="HOW ARE YOU TODAY?" note="這裡不會記錄妳的選擇，也不會把心情送到任何地方。"/>
- <div className="mood-room"><div className="mood-options">{moods.map(m=><button key={m} className={mood===m?'selected':''} onClick={()=>choose(m)}>{m}<span>{mood===m?'●':'↗'}</span></button>)}</div><AnimatePresence mode="wait"><motion.div key={message} className="mood-message" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-5}}><span className="micro">A NOTE FOR THIS MOMENT</span><p>{message}</p></motion.div></AnimatePresence></div></section>
+
+const moods = Object.keys(comfort)
+
+export default function MoodRoom() {
+  const [mood, setMood] = useState('')
+  const [messageIndex, setMessageIndex] = useState(0)
+  const [message, setMessage] = useState('不用急著回答任何人。先照自己的速度來。')
+
+  const choose = (nextMood: string) => {
+    setMood(nextMood)
+    setMessageIndex(0)
+    setMessage(comfort[nextMood][0])
+  }
+
+  const anotherNote = () => {
+    if (!mood) return
+    const notes = comfort[mood]
+    const next = (messageIndex + 1) % notes.length
+    setMessageIndex(next)
+    setMessage(notes[next])
+  }
+
+  return (
+    <section id="mood" className="content-section mood-section">
+      <div className="mood-heading">
+        <span className="section-eyebrow">不用整理好心情才可以進來</span>
+        <h2>今天過得<br /><em>怎麼樣？</em></h2>
+        <p>選一個最接近現在的狀態。這個選擇只留在這個頁面，不會被送出或保存。</p>
+      </div>
+      <div className="mood-experience">
+        <div className="mood-options" role="group" aria-label="選擇現在的心情">
+          {moods.map((item, index) => (
+            <button key={item} className={mood === item ? 'selected' : ''} onClick={() => choose(item)} aria-pressed={mood === item}>
+              <span className="mood-number">0{index + 1}</span><span>{item}</span><span className="mood-indicator">{mood === item ? '●' : '＋'}</span>
+            </button>
+          ))}
+        </div>
+        <AnimatePresence mode="wait">
+          <motion.div key={message} className="mood-note" initial={{ opacity: 0, x: 16, rotate: 1 }} animate={{ opacity: 1, x: 0, rotate: 0 }} exit={{ opacity: 0, x: -10 }} transition={{ duration: 0.25 }} aria-live="polite">
+            <span>給這一刻的妳</span>
+            <p>{message}</p>
+            {mood && <button onClick={anotherNote}>再給我一句 <ArrowRight size={15} /></button>}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  )
 }
