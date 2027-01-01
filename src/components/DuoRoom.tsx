@@ -6,7 +6,7 @@ import { agents } from '../data'
 type Stage = 'down' | 'choice' | 'result'
 type Outcome = { speaker: string; line: string; note: string }
 
-const events = ['對面突然全轉 B，地圖安靜得不太對勁。', '隊友買了狙擊槍，卻說要跟著 JETT 衝第一個。', 'JETT 說她看見人了，但小地圖上什麼都沒有。']
+const events = ['對面突然全轉 B，地圖安靜得不太對勁。', '隊友說要跟著 JETT 衝第一個，卻忘了看小地圖。', 'JETT 說她看見人了，但小地圖上什麼都沒有。']
 const outcomes: Record<string, Outcome[]> = {
   map: [
     { speaker: 'SAGE', line: '「先看小地圖。這次有聽進去，很好。」', note: '兩個人平安撤回隊伍。這局終於有在動腦。' },
@@ -85,7 +85,7 @@ export default function DuoRoom() {
               <span>JETT，這次妳要怎麼做？</span>
               <button onClick={() => choose('map')}>先看小地圖 <ArrowRight size={14} /></button>
               <button onClick={() => choose('rush')}>直接衝出去 <ArrowRight size={14} /></button>
-              <button onClick={() => choose('chamber')}>叫 CHAMBER 架槍 <ArrowRight size={14} /></button>
+              <button onClick={() => choose('chamber')}>請 CHAMBER 幫忙掩護 <ArrowRight size={14} /></button>
             </div>
           )}
           {stage === 'result' && <div className="duo-result-actions"><button onClick={nextRound}>再開一局 <RotateCcw size={14} /></button></div>}
