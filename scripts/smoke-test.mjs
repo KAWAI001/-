@@ -96,7 +96,7 @@ try {
   await page.getByRole('button', { name: /開啟 Spotify 播放器/ }).click()
   await page.locator('.spotify-embed iframe').waitFor({ state: 'visible' })
   if (!(await page.locator('.spotify-embed iframe').getAttribute('src'))?.includes('3ee8Jmje8o58CHK66QrVC2')) throw new Error('Spotify embed did not switch to the selected SAD! track.')
-  await page.getByRole('button', { name: /收起 Spotify 播放器/ }).click()
+  await page.getByRole('button', { name: /收起(?: Spotify)? 播放器/ }).click()
   if (await page.locator('.spotify-embed iframe').count()) throw new Error('Spotify iframe did not close.')
   await page.locator('.music-stamp').waitFor({ state: 'visible' })
 
