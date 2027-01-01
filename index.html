@@ -1,84 +1,58 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b18">
-<title>給陳欣蒂的驚喜基地 ♡</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee9df">
+<title>給欣蒂的一點小東西</title>
 <style>
-:root{--pink:#ff8fc5;--lav:#b8a6ff;--ink:#090b18;--panel:#17182b;--muted:#c6c2d8}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 8%,#47234f 0,transparent 35%),radial-gradient(ellipse at 90% 40%,#1e3860 0,transparent 34%),var(--ink);color:#fff;font-family:system-ui,"Noto Sans TC",sans-serif;min-height:100vh}
-button{font:inherit}.hidden{display:none!important}
-#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 40%,#39234f,#090b18 70%);transition:opacity .7s,transform .7s}
-#intro.leave{opacity:0;transform:scale(1.08);pointer-events:none}.intro-card{max-width:620px}.mini{color:var(--pink);letter-spacing:.25em;font-size:.78rem;font-weight:800}.intro-card h1{font-size:clamp(2.7rem,9vw,5.8rem);line-height:1.12;margin:20px 0;background:linear-gradient(100deg,#fff,#ff9bc9,#b8a6ff);background-clip:text;color:transparent}.intro-card p{color:#d6d0e6;line-height:1.9}.float-heart{font-size:2.3rem;animation:bob 2.5s ease-in-out infinite}
-.btn{border:0;border-radius:16px;padding:14px 22px;background:linear-gradient(110deg,#ff91c7,#b5a1ff);color:#1a1028;font-weight:900;cursor:pointer;box-shadow:0 10px 35px #ff8fc544;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.intro-card .btn{margin-top:20px}
-main{width:min(1040px,92%);margin:auto;padding:26px 0 70px;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}main.show{opacity:1;transform:none}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:.8rem;letter-spacing:.12em}.pill{border:1px solid #ffffff30;border-radius:99px;padding:8px 13px}
-.hero{text-align:center;padding:60px 10px 38px}.hero h2{font-size:clamp(2.3rem,7vw,4.8rem);margin:10px 0;background:linear-gradient(100deg,#fff,#ff9bc9,#b8a6ff);background-clip:text;color:transparent}.hero p{color:#d6d0e6;line-height:1.9}
-section{margin:26px 0}.title{font-size:1.4rem;margin:0 0 8px}.sub{color:var(--muted);font-size:.92rem;margin:0 0 17px}.panel{background:#17182bdc;border:1px solid #ffffff18;border-radius:24px;padding:22px;box-shadow:0 20px 65px #0003}
-.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mood{border:1px solid #ffffff1b;border-radius:18px;padding:18px 10px;background:#25243b;color:white;cursor:pointer;transition:.2s}.mood:hover,.mood.selected{border-color:var(--pink);background:#442844;transform:translateY(-3px)}.mood span{display:block;font-size:1.7rem;margin-bottom:7px}.response{text-align:center;color:#ffd0e5;font-size:1.2rem;min-height:55px;margin:17px 0 0;line-height:1.7}
-.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}.agent{padding:0;overflow:hidden;text-align:left;border-radius:20px;border:1px solid #ffffff20;background:linear-gradient(160deg,#262640,#151729);color:white;cursor:pointer;transition:.25s;position:relative;min-height:250px}.agent:hover,.agent.active{transform:translateY(-5px);border-color:var(--pink);box-shadow:0 15px 40px #ff8fc522}.agent img{display:block;width:100%;height:190px;object-fit:contain;object-position:center bottom;background:radial-gradient(circle at 50% 70%,#544066,#202039 65%,#17182b);padding:8px 8px 0}.agent .info{padding:12px 14px 15px}.agent b{font-size:1.12rem;letter-spacing:.08em}.agent small{display:block;color:#c9c1d8;margin-top:4px}.agent-detail{margin-top:14px;min-height:80px;line-height:1.8;color:#f2dce9}
-.compliment{text-align:center;min-height:140px;display:grid;place-items:center}.compliment strong{font-size:clamp(1.25rem,4vw,2rem);line-height:1.7;color:#ffd0e5}.compliment .btn{margin-top:15px}
-.music-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.music-copy{flex:1;min-width:180px}.music-copy p{color:var(--muted);line-height:1.7;font-size:.9rem}.video{margin-top:18px;aspect-ratio:16/9;width:100%;border:0;border-radius:16px;background:#000}
-.count{text-align:center;font-size:3.4rem;font-weight:900;color:var(--pink)}.center{text-align:center}.footer{text-align:center;color:#aaa4bd;font-size:.82rem;padding-top:35px}
-#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,25px);opacity:0;background:#fff;color:#21152c;padding:12px 18px;border-radius:14px;font-weight:800;transition:.25s;z-index:30;pointer-events:none;white-space:nowrap;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
-@media(max-width:560px){main{padding-top:18px}.hero{padding:45px 5px 25px}.panel{padding:17px}.mood-grid{grid-template-columns:1fr}.agent{min-height:220px}.agent img{height:160px}.top{font-size:.68rem}}
+:root{--paper:#eee9df;--ink:#24231f;--red:#c94d3d;--blue:#536b79;--muted:#77736b;--line:#c9c2b6;--card:#f7f4ed}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans TC",sans-serif;font-size:15px;line-height:1.65}
+button,a{font:inherit}button{cursor:pointer}a{color:inherit}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");z-index:5}
+.hidden{display:none!important}.wrap{width:min(980px,90%);margin:auto}
+#intro{position:fixed;inset:0;z-index:10;background:var(--red);color:#f8f2e7;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s,transform .6s}
+#intro.out{opacity:0;transform:translateY(-12px);pointer-events:none}
+.intro-inner{max-width:600px}.intro-kicker,.eyebrow,.mono{font-family:"Courier New",monospace;letter-spacing:.12em;text-transform:uppercase}
+.intro-kicker{font-size:12px}.intro-inner h1{font-size:clamp(54px,11vw,108px);line-height:.95;letter-spacing:-.08em;margin:28px 0 18px;font-weight:900}.intro-inner p{font-size:15px;line-height:2}.enter{margin-top:24px;border:1px solid #f8f2e7;background:transparent;color:#f8f2e7;padding:13px 22px;letter-spacing:.04em;transition:.2s}.enter:hover{background:#f8f2e7;color:var(--red)}
+main{opacity:0;transition:opacity .6s}main.ready{opacity:1}
+header{padding:23px 0 12px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-family:"Courier New",monospace;font-weight:bold;font-size:12px;letter-spacing:.12em}.header-note{font-size:12px;color:var(--muted)}
+.hero{padding:65px 0 48px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:end}.eyebrow{font-size:11px;color:var(--red);font-weight:bold}.hero h2{font-size:clamp(52px,9vw,100px);line-height:.92;letter-spacing:-.085em;margin:17px 0 18px;font-weight:900}.hero p{max-width:470px;color:#5c5952;margin:0}.scribble{align-self:center;justify-self:end;width:170px;height:170px;border:1px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-family:"Courier New",monospace;text-align:center;transform:rotate(9deg);font-size:14px;line-height:1.4}.scribble b{font-size:31px;display:block}
+.section{padding:30px 0;border-top:1px solid var(--ink)}.section-head{display:flex;align-items:baseline;gap:13px;margin-bottom:19px}.num{font-family:"Courier New",monospace;color:var(--red);font-size:12px}.section h3{font-size:24px;letter-spacing:-.04em;margin:0}.hint{color:var(--muted);font-size:13px;margin:-10px 0 20px}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{background:transparent;border:1px solid var(--line);padding:17px 14px;text-align:left;display:flex;justify-content:space-between;align-items:center;color:var(--ink);transition:.2s}.mood:hover,.mood.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.mood span{font-size:21px}.reply{margin:15px 0 0;padding:13px 16px;border-left:3px solid var(--red);background:#e5dfd4;min-height:52px}
+.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.agent{padding:0;background:#d9d4ca;border:1px solid #c6c0b5;color:var(--ink);text-align:left;transition:.2s;overflow:hidden}.agent:hover,.agent.active{transform:translateY(-4px);border-color:var(--red);background:#e4ddd1}.agent img{width:100%;height:190px;object-fit:contain;object-position:center bottom;display:block;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}.agent.active img,.agent:hover img{filter:grayscale(.25) contrast(1.05)}.agent-label{padding:10px 11px 12px;border-top:1px solid #bcb5a9}.agent-label b{font-family:"Courier New",monospace;font-size:14px}.agent-label small{display:block;color:var(--muted);font-size:11px}.agent-quote{margin-top:13px;min-height:65px;padding:16px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.praise-box{background:var(--red);color:#f8f2e7;padding:27px 28px;display:flex;align-items:center;justify-content:space-between;gap:25px}.praise-box strong{font-size:clamp(20px,3.4vw,32px);line-height:1.5;letter-spacing:-.04em;max-width:650px}.plain-btn{background:transparent;border:1px solid currentColor;color:inherit;padding:11px 16px;white-space:nowrap}.plain-btn:hover{background:#fff2;color:inherit}
+.music{background:#dcd6ca;padding:20px;display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}.record{width:105px;height:105px;border-radius:50%;background:repeating-radial-gradient(circle,#252522 0 2px,#393833 3px 5px);display:grid;place-items:center}.record:after{content:"";width:24px;height:24px;border-radius:50%;background:var(--red);border:5px solid #e4ded2}.music h4{margin:0;font-size:19px}.music p{margin:4px 0 10px;color:#615d55;font-size:13px}.music a{font-family:"Courier New",monospace;font-size:12px;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px}.video{width:100%;aspect-ratio:16/9;border:0;margin-top:14px;background:#111}
+.game{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);padding:20px}.score{font-family:"Courier New",monospace;font-size:48px;color:var(--red);line-height:1}.score-label{font-size:12px;color:var(--muted)}.game button{border:1px solid var(--ink);background:transparent;padding:11px 16px}.game button:hover{background:var(--ink);color:var(--paper)}
+footer{border-top:1px solid var(--ink);padding:25px 0 45px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:11px "Courier New",monospace;letter-spacing:.04em}
+@media(max-width:650px){.hero{grid-template-columns:1fr;padding:48px 0 35px}.scribble{width:105px;height:105px;justify-self:start;font-size:10px;margin-left:8px}.scribble b{font-size:21px}.agents{grid-template-columns:repeat(2,1fr)}.agent img{height:175px}.moods{grid-template-columns:1fr}.praise-box{align-items:flex-start;flex-direction:column}.music{grid-template-columns:75px 1fr}.record{width:72px;height:72px}header{align-items:flex-start;flex-direction:column}.game{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
 </style>
 </head>
 <body>
-<div id="intro">
- <div class="intro-card">
-  <div class="float-heart">♡ ✦ ♡</div><div class="mini">A LITTLE SURPRISE FOR YOU</div>
-  <h1>陳欣蒂<br>妳好呀！</h1>
-  <p>這裡有一份偷偷準備的小驚喜。<br>準備好收下今天的誇誇了嗎？</p>
-  <button class="btn" id="enter">點我進入驚喜基地 ✨</button>
- </div>
-</div>
-<main id="main">
- <div class="top"><span>✦ XINDI'S LITTLE UNIVERSE</span><span class="pill">專屬可愛基地 ♡</span></div>
- <header class="hero"><div class="mini">WELCOME, CUTIE</div><h2>今天也要開心！</h2><p>陳欣蒂，歡迎來到妳的專屬小基地。<br>這裡可以選心情、找特務玩，還有很多誇誇等妳解鎖。</p></header>
-
- <section><h3 class="title">💗 第一步：今天心情如何？</h3><p class="sub">選一個最接近現在的心情，我會給妳一句專屬回覆。</p>
-  <div class="mood-grid">
-   <button class="mood" data-reply="開心就把這份好心情放大！今天的妳閃閃發亮 ✨"><span>🌞</span>超開心</button>
-   <button class="mood" data-reply="那就先把煩惱放旁邊一下。妳已經很棒了，慢慢來也沒關係 ♡"><span>☁️</span>有點累</button>
-   <button class="mood" data-reply="今天也辛苦了！希望這個小角落能送妳一點好心情 🌷"><span>🌧️</span>不太好</button>
-  </div><p class="response" id="moodReply">等妳選心情，我就送上今日專屬訊息 ♡</p>
- </section>
-
- <section><h3 class="title">🎮 第二步：特務陪妳玩</h3><p class="sub">點一張角色卡片，看看這位特務今天想對妳說什麼。</p>
-  <div class="agents">
-   <button class="agent" data-name="FADE" data-line="神秘又有氣場的 FADE 登場！但今天的主角不是她，是可愛到超標的妳。"><img loading="lazy" src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png" alt="VALORANT FADE"><span class="info"><b>FADE</b><small>神秘氣場擔當</small></span></button>
-   <button class="agent" data-name="JETT" data-line="JETT 說：今天也要保持自信，妳的可愛可是連風都追不上的！"><img loading="lazy" src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" alt="VALORANT JETT"><span class="info"><b>JETT</b><small>活力速度擔當</small></span></button>
-   <button class="agent" data-name="OMEN" data-line="OMEN 從暗影裡出現：別懷疑，妳今天的可愛值依然是未知上限。"><img loading="lazy" src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png" alt="VALORANT OMEN"><span class="info"><b>OMEN</b><small>酷酷神秘擔當</small></span></button>
-   <button class="agent" data-name="REYNA" data-line="REYNA 說：自信一點，妳本來就很有魅力，今天也要做最閃亮的自己。"><img loading="lazy" src="https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png" alt="VALORANT REYNA"><span class="info"><b>REYNA</b><small>自信女王擔當</small></span></button>
-   <button class="agent" data-name="SAGE" data-line="SAGE 送妳一個溫柔的祝福：記得休息、照顧自己，妳值得所有好事。"><img loading="lazy" src="https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png" alt="VALORANT SAGE"><span class="info"><b>SAGE</b><small>溫柔守護擔當</small></span></button>
-  </div><div class="panel agent-detail" id="agentDetail">選一位特務，解鎖她／他的專屬訊息。<br><span style="color:#c6c2d8">小提示：每張卡片都可以點喔！</span></div>
- </section>
-
- <section><h3 class="title">💌 第三步：專屬誇誇時間</h3><p class="sub">按下按鈕，看看今天還有什麼稱讚等著妳。</p>
-  <div class="panel compliment"><div><strong id="praise">陳欣蒂，妳的可愛不是偶爾，是日常限定技能！</strong><br><button class="btn" id="nextPraise">再抽一句誇誇 ♡</button></div></div>
- </section>
-
- <section><h3 class="title">🎧 最後：放一首喜歡的歌</h3><p class="sub">放上 XXXTENTACION 的官方音樂影片。播放由妳決定，瀏覽器不會自動出聲。</p>
-  <div class="panel"><div class="music-row"><div class="music-copy"><b>XXXTENTACION — MOONLIGHT</b><p>官方音樂影片 · 點播放就能聽。也可以切換到 YouTube 看完整影片。</p></div><a class="btn" href="https://www.youtube.com/watch?v=GX8Hg6kWQYI" target="_blank" rel="noopener noreferrer" style="text-decoration:none">在 YouTube 開啟 ↗</a></div>
-   <iframe class="video" src="https://www.youtube-nocookie.com/embed/GX8Hg6kWQYI?rel=0" title="XXXTENTACION - MOONLIGHT official music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
- </section>
-
- <section><h3 class="title">🌟 隱藏小遊戲：可愛值無上限</h3><div class="panel center"><div class="count" id="count">0</div><p class="sub">每按一次就增加一點。放心，這個數字沒有上限。</p><button class="btn" id="add">點我 +1 可愛值</button></div></section>
- <footer class="footer">Made just for 陳欣蒂　✦　今天也要記得對自己好一點 ♡</footer>
-</main>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="intro"><div class="intro-inner"><div class="intro-kicker">a small page, made for you / 001</div><h1>嘿，<br>欣蒂。</h1><p>沒有什麼大事。<br>只是想把一些喜歡妳的理由，<br>好好放在這裡。</p><button class="enter" id="enter">打開這一頁　↗</button></div></div>
+<main id="main"><div class="wrap">
+<header><div class="brand">A PAGE FOR XINDI — 2027</div><div class="header-note">這頁只給妳看。　♡</div></header>
+<div class="hero"><div><div class="eyebrow">01 / a little hello</div><h2>今天也<br>喜歡妳。</h2><p>陳欣蒂，歡迎來到這個小小的角落。沒有什麼複雜的東西，只有幾個小互動，和一些想讓妳知道的事。</p></div><div class="scribble"><div><b>♡</b>made with<br>a little care</div></div></div>
+<section class="section"><div class="section-head"><span class="num">02</span><h3>今天過得怎麼樣？</h3></div><p class="hint">選一個吧，我有話想跟妳說。</p><div class="moods"><button class="mood" data-reply="那太好了！希望今天有很多值得記住的小事。繼續開心下去吧。">今天不錯 <span>☀</span></button><button class="mood" data-reply="辛苦了。先休息一下也沒關係，不用每一天都很有精神。">有點疲倦 <span>☁</span></button><button class="mood" data-reply="今天可能不太容易，但妳不用急著變好。希望這一頁能讓妳稍微放鬆一點。">不太順利 <span>☂</span></button></div><div class="reply" id="reply">妳選好之後，這裡會有一句話。</div></section>
+<section class="section"><div class="section-head"><span class="num">03</span><h3>特務小隊，集合。</h3></div><p class="hint">點一位角色，看看今天的留言。</p><div class="agents">
+<button class="agent" data-name="FADE" data-line="FADE：我看見很多秘密，但有一件事很明顯——妳今天也很值得被好好對待。"><img loading="lazy" src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png" alt="FADE"><span class="agent-label"><b>FADE</b><small>THE HUNTER</small></span></button>
+<button class="agent" data-name="JETT" data-line="JETT：走啦！今天也要帶著自信出發。妳可以的。"><img loading="lazy" src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" alt="JETT"><span class="agent-label"><b>JETT</b><small>THE DUELIST</small></span></button>
+<button class="agent" data-name="OMEN" data-line="OMEN：即使在最暗的地方，也別忘了妳身上有自己的光。"><img loading="lazy" src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png" alt="OMEN"><span class="agent-label"><b>OMEN</b><small>THE SHADE</small></span></button>
+<button class="agent" data-name="REYNA" data-line="REYNA：別把自己的光芒藏起來。妳值得站在自己喜歡的位置。"><img loading="lazy" src="https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png" alt="REYNA"><span class="agent-label"><b>REYNA</b><small>THE EMPRESS</small></span></button>
+<button class="agent" data-name="SAGE" data-line="SAGE：記得照顧好自己。休息不是偷懶，是很重要的事。"><img loading="lazy" src="https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png" alt="SAGE"><span class="agent-label"><b>SAGE</b><small>THE HEALER</small></span></button>
+</div><div class="agent-quote" id="agentQuote">選一位特務，看看她／他想說什麼。</div></section>
+<section class="section"><div class="section-head"><span class="num">04</span><h3>有些話，想讓妳知道。</h3></div><div class="praise-box"><strong id="praise">妳不用特別做什麼，就已經是很值得被喜歡的人。</strong><button class="plain-btn" id="next">換一句　↻</button></div></section>
+<section class="section"><div class="section-head"><span class="num">05</span><h3>留一首歌給妳。</h3></div><div class="music"><div class="record"></div><div><h4>XXXTENTACION — MOONLIGHT</h4><p>想聽的時候再播放。這裡不會自己突然出聲。</p><a href="https://www.youtube.com/watch?v=GX8Hg6kWQYI" target="_blank" rel="noopener">OPEN ON YOUTUBE ↗</a></div></div><iframe class="video" src="https://www.youtube-nocookie.com/embed/GX8Hg6kWQYI?rel=0" title="XXXTENTACION - MOONLIGHT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>
+<section class="section"><div class="section-head"><span class="num">06</span><h3>無聊的時候，點一下。</h3></div><div class="game"><div><div class="score" id="score">000</div><div class="score-label">欣蒂可愛指數（持續上升中）</div></div><button id="add">+1　點一下</button></div></section>
+<footer><span>MADE FOR CHEN XINDI, WITH CARE.</span><span>這一頁的主角一直都是妳。 ♡</span></footer>
+</div></main>
 <script>
-const intro=document.querySelector("#intro"),main=document.querySelector("#main"),toast=document.querySelector("#toast");
-let toastTimer,count=0,praiseIndex=0;
-const praises=["陳欣蒂，妳的可愛不是偶爾，是日常限定技能！","妳認真做自己的樣子，就已經很棒了。","今天也要記得：妳值得被溫柔對待。","妳的笑容是很棒的小魔法，能讓平凡的一天亮起來。","不需要跟任何人比較，妳就是獨一無二的妳。","提醒：這個網站的主角超級可愛，證據確鑿。","今天辛苦了！給自己一個大大的肯定吧 ♡"];
-function pop(t){toast.textContent=t;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2100)}
-document.querySelector("#enter").addEventListener("click",()=>{intro.classList.add("leave");main.classList.add("show");setTimeout(()=>intro.classList.add("hidden"),750);pop("歡迎來到妳的專屬基地 ♡")});
-document.querySelectorAll(".mood").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mood").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");document.querySelector("#moodReply").textContent=b.dataset.reply}));
-document.querySelectorAll(".agent").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".agent").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelector("#agentDetail").textContent=b.dataset.name+"： "+b.dataset.line;pop(b.dataset.name+" 已加入互動！")}));
-document.querySelector("#nextPraise").addEventListener("click",()=>{praiseIndex=(praiseIndex+1)%praises.length;document.querySelector("#praise").textContent=praises[praiseIndex];document.querySelector("#praise").style.animation="pop .3s ease";pop("誇誇補給成功 ♡")});
-document.querySelector("#add").addEventListener("click",()=>{count++;document.querySelector("#count").textContent=count;pop("可愛值 +1！現在是 "+count+" 點 ♡")});
+const intro=document.getElementById('intro'),main=document.getElementById('main');
+document.getElementById('enter').addEventListener('click',()=>{intro.classList.add('out');main.classList.add('ready');setTimeout(()=>intro.classList.add('hidden'),650)});
+document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('reply').textContent=b.dataset.reply}));
+document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.agent').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('agentQuote').textContent=b.dataset.line}));
+const lines=['妳不用特別做什麼，就已經是很值得被喜歡的人。','希望妳今天也有一點點開心，哪怕只是很小的一件事。','妳認真做自己的樣子，很好看。','累的時候就休息吧，妳不需要一直很厲害。','世界很大，但像妳這樣的人只有一個。','這頁沒有什麼厲害的功能，只是想讓妳知道：有人很珍惜妳。','今天的結論：陳欣蒂真的很可愛。'];
+let i=0;document.getElementById('next').addEventListener('click',()=>{i=(i+1)%lines.length;document.getElementById('praise').textContent=lines[i]});
+let score=0;document.getElementById('add').addEventListener('click',()=>{score++;document.getElementById('score').textContent=String(score).padStart(3,'0')});
 </script>
 </body></html>
