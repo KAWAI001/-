@@ -55,6 +55,10 @@ try {
   if (await page.locator('a[href="#story"]').count()) throw new Error('Navigation still points to the removed Story Archive.')
 
   await assertImageLoaded(page, '.hero-art img', 'hero JETT portrait')
+  await page.getByRole('button', { name: /拆開第一張/ }).click()
+  const firstPraise = await page.locator('.praise-note > p').textContent()
+  await page.getByRole('button', { name: /再看一張/ }).click()
+  await page.waitForFunction(previous => document.querySelector('.praise-note > p')?.textContent !== previous, firstPraise)
   const agentNames = ['FADE', 'JETT', 'OMEN', 'REYNA', 'SAGE']
   for (let i = 0; i < agentNames.length; i++) {
     await page.locator('.agent-tab').nth(i).click()
@@ -72,6 +76,10 @@ try {
   await page.getByRole('button', { name: /再開一局/ }).click()
   await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
   await page.getByRole('button', { name: /請 CHAMBER 幫忙打圓場/ }).click()
+  await page.getByRole('button', { name: /再開一局/ }).waitFor()
+  await page.getByRole('button', { name: /再開一局/ }).click()
+  await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
+  await page.getByRole('button', { name: /先跟 SAGE 道歉/ }).click()
   await page.getByRole('button', { name: /再開一局/ }).waitFor()
 
   await page.getByRole('button', { name: /今天很開心/ }).click()
@@ -117,6 +125,12 @@ try {
   if (!await mobile.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     throw new Error('Reduced-motion preference was not respected by the browser context.')
   }
+  await mobile.keyboard.press('x')
+  await mobile.keyboard.press('x')
+  await mobile.keyboard.press('x')
+  await mobile.getByRole('dialog').waitFor({ state: 'visible' })
+  const reducedDuration = await mobile.locator('.secret-star').evaluate(node => getComputedStyle(node).animationDuration)
+  if (parseFloat(reducedDuration) > 0.001) throw new Error('Reduced-motion CSS did not shorten the easter egg animation.')
 
   if (failures.length) throw new Error(failures.join('\n'))
   console.log('PASS: React render, removed Story Archive, all five agent images and switching, duo branches, mood notes, Spotify toggle, letter, easter egg, mobile navigation/layout, reduced-motion preference, and same-origin browser/network checks.')
