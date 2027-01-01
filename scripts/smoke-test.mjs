@@ -72,7 +72,7 @@ try {
   await page.getByRole('button', { name: /再開一局/ }).waitFor()
   await page.getByRole('button', { name: /再開一局/ }).click()
   await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /叫 CHAMBER 架槍/ }).click()
+  await page.getByRole('button', { name: /請 CHAMBER 幫忙掩護/ }).click()
   await page.getByRole('button', { name: /再開一局/ }).waitFor()
 
   await page.getByRole('button', { name: /今天很開心/ }).click()
@@ -95,6 +95,7 @@ try {
   await page.getByRole('dialog').locator('h2').click()
   if (!(await page.getByRole('dialog').isVisible())) throw new Error('Clicking the secret reveal content incorrectly closed the easter egg.')
   await page.getByRole('button', { name: /關閉彩蛋/ }).click()
+  await page.getByRole('dialog').waitFor({ state: 'detached' })
   if (await page.getByRole('dialog').count()) throw new Error('Easter egg close action failed.')
 
   if (failures.length) throw new Error(failures.join('\n'))
