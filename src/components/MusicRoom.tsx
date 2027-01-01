@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ExternalLink, Disc3, ArrowUpRight } from 'lucide-react'
+import { ExternalLink, Disc3 } from 'lucide-react'
 
 const tracks = [
   { title: 'Moonlight', album: '?', id: '0JP9xo3adEtGSdUEISiszL' },
