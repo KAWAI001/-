@@ -64,6 +64,7 @@ try {
     await assertImageLoaded(page, '.agent-art img', agentNames[i] + ' portrait')
   }
 
+  await page.locator('.duo-sage img').scrollIntoViewIfNeeded()
   await assertImageLoaded(page, '.duo-sage img', 'SAGE duo portrait')
   await assertImageLoaded(page, '.duo-jett img', 'JETT duo portrait')
   await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
