@@ -18,7 +18,7 @@ const outcomes: Record<string, Outcome[]> = {
   ],
   chamber: [
     { speaker: 'CHAMBER', line: '「我已經替妳準備好退路。希望妳這次真的會用。」', note: 'CHAMBER 架好位置，兩人漂亮撤退。這次算他 carry。' },
-    { speaker: 'CHAMBER', line: '「我付錢是為了裝備，不是為了替妳收屍……算了，走吧。」', note: 'CHAMBER 嘴上嫌棄，還是把隊友帶了回來。' },
+    { speaker: 'CHAMBER', line: '「我付錢是為了裝備，不是為了替妳收拾爛攤子……算了，走吧。」', note: 'CHAMBER 嘴上嫌棄，還是把隊友帶了回來。' },
   ],
 }
 
@@ -88,7 +88,7 @@ export default function DuoRoom() {
               <button onClick={() => choose('chamber')}>叫 CHAMBER 架槍 <ArrowRight size={14} /></button>
             </div>
           )}
-          {stage === 'result' && <div className="duo-result-actions"><span>{outcome.note}</span><button onClick={nextRound}>再開一局 <RotateCcw size={14} /></button></div>}
+          {stage === 'result' && <div className="duo-result-actions"><button onClick={nextRound}>再開一局 <RotateCcw size={14} /></button></div>}
           <div className="duo-footnote">同人情境小遊戲 · 非官方劇情</div>
         </div>
       </div>
