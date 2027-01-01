@@ -6,19 +6,19 @@ import { agents } from '../data'
 type Stage = 'down' | 'choice' | 'result'
 type Outcome = { speaker: string; line: string; note: string }
 
-const events = ['對面突然全轉 B，地圖安靜得不太對勁。', '隊友說要跟著 JETT 衝第一個，卻忘了看小地圖。', 'JETT 說她看見人了，但小地圖上什麼都沒有。']
+const events = ['隊友說好要幫忙，卻突然消失在語音裡。', 'JETT 說她記得集合時間，但又晚到了。', 'CHAMBER 已經把本場 MVP 寫在自己的名牌上。']
 const outcomes: Record<string, Outcome[]> = {
   map: [
-    { speaker: 'SAGE', line: '「先看小地圖。這次有聽進去，很好。」', note: '兩個人平安撤回隊伍。這局終於有在動腦。' },
-    { speaker: 'JETT', line: '「好啦好啦，我看。我真的有看！」', note: 'JETT 成功活過這一回合，SAGE 暫時不用加班。' },
+    { speaker: 'SAGE', line: '「先跟我說聲抱歉。這次有聽進去，很好。」', note: 'SAGE 暫時消氣。隊伍氣氛恢復正常。' },
+    { speaker: 'JETT', line: '「好啦，我道歉。我真的有在反省！」', note: 'JETT 成功取得原諒，SAGE 暫時不用加班。' },
   ],
   rush: [
-    { speaker: 'SAGE', line: '「妳剛剛答應我什麼？」', note: 'JETT 復活後三秒再次倒地。承諾有效期限：三秒。' },
-    { speaker: 'JETT', line: '「我只是想確認敵人還在不在……」', note: '確認成功。敵人還在，JETT 不在了。' },
+    { speaker: 'SAGE', line: '「妳剛剛才答應我什麼？」', note: 'JETT 才剛保證完，下一秒就忘記自己說過什麼。承諾有效期限：三秒。' },
+    { speaker: 'JETT', line: '「我只是想去拿個東西，真的只有一下……」', note: '確認成功。東西沒拿到，JETT 也迷路了。' },
   ],
   chamber: [
-    { speaker: 'CHAMBER', line: '「我已經替妳準備好退路。希望妳這次真的會用。」', note: 'CHAMBER 架好位置，兩人漂亮撤退。這次算他 carry。' },
-    { speaker: 'CHAMBER', line: '「我付錢是為了裝備，不是為了替妳收拾爛攤子……算了，走吧。」', note: 'CHAMBER 嘴上嫌棄，還是把隊友帶了回來。' },
+    { speaker: 'CHAMBER', line: '「我已經替妳想好說詞。希望妳這次真的會照著講。」', note: 'CHAMBER 幫忙打圓場，兩人和平收場。這次算他 carry。' },
+    { speaker: 'CHAMBER', line: '「我準備的是一場完美的談話，不是這種場面……算了，交給我。」', note: 'CHAMBER 嘴上嫌棄，還是替隊友解了圍。' },
   ],
 }
 
@@ -83,9 +83,9 @@ export default function DuoRoom() {
           {stage === 'choice' && (
             <div className="duo-choices">
               <span>JETT，這次妳要怎麼做？</span>
-              <button onClick={() => choose('map')}>先看小地圖 <ArrowRight size={14} /></button>
-              <button onClick={() => choose('rush')}>直接衝出去 <ArrowRight size={14} /></button>
-              <button onClick={() => choose('chamber')}>請 CHAMBER 幫忙掩護 <ArrowRight size={14} /></button>
+              <button onClick={() => choose('map')}>先跟 SAGE 道歉 <ArrowRight size={14} /></button>
+              <button onClick={() => choose('rush')}>保證不再亂跑 <ArrowRight size={14} /></button>
+              <button onClick={() => choose('chamber')}>請 CHAMBER 幫忙打圓場 <ArrowRight size={14} /></button>
             </div>
           )}
           {stage === 'result' && <div className="duo-result-actions"><button onClick={nextRound}>再開一局 <RotateCcw size={14} /></button></div>}
