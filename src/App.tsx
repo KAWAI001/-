@@ -156,7 +156,7 @@ export default function App() {
           <span>希望妳今天也有一點好心情。</span>
         </footer>
       </div>
-      <a className="music-stamp" href="#music" aria-label="前往 XXXTENTACION 音樂區"><span className="music-stamp-disc">X</span><span><b>XXXTENTACION</b><small>前往音樂區</small></span></a>
+      {entered && <a className="music-stamp" href="#music" aria-label="前往 XXXTENTACION 音樂區"><span className="music-stamp-disc">X</span><span><b>XXXTENTACION</b><small>前往音樂區</small></span></a>}
       <AnimatePresence>
         {easter && (
           <motion.div className="easter-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEaster(false)} role="presentation">
