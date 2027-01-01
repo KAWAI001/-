@@ -17,6 +17,7 @@ function Intro({ onEnter }: { onEnter: () => void }) {
       <div className="intro-light" />
       <div className="intro-content">
         <p className="intro-overline">一個只留給妳的小地方</p>
+        <p className="intro-sound">XXXTENTACION　/　MOONLIGHT</p>
         <h1>TO.<br /><span>陳欣蒂</span></h1>
         <p className="intro-sub">今天不必趕路。想逛多久，就逛多久。</p>
         <button className="enter-button" onClick={onEnter}>進來看看 <ArrowUpRight size={17} /></button>
@@ -128,7 +129,7 @@ export default function App() {
         <main>
           <section className="hero-main">
             <div className="hero-copy">
-              <span className="hero-kicker">今天也有一個小小的地方</span>
+              <span className="hero-kicker">一點 XXXTENTACION 的聲音，陪妳慢慢逛</span>
               <h1>慢慢逛，<br /><em>不用趕路。</em></h1>
               <p>有喜歡的角色、有想聽的歌，還有一些想讓妳知道的事。</p>
               <a href="#cute" className="scroll-cue">往下看看 <ArrowDown size={15} /></a>
@@ -138,7 +139,7 @@ export default function App() {
               <img src={jett.image} alt="" fetchPriority="high" />
               <span className="hero-art-name">JETT</span>
             </div>
-            <div className="hero-bottom"><span>TO. 陳欣蒂</span><span>SCROLL TO EXPLORE ↓</span></div>
+            <div className="hero-bottom"><span>TO. 陳欣蒂　·　XXXTENTACION SOUNDTRACK</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
           <div className="content-wrap">
             <PraiseRoom />
@@ -155,6 +156,7 @@ export default function App() {
           <span>希望妳今天也有一點好心情。</span>
         </footer>
       </div>
+      <a className="music-stamp" href="#music" aria-label="前往 XXXTENTACION 音樂區"><span className="music-stamp-disc">X</span><span><b>XXXTENTACION</b><small>前往音樂區</small></span></a>
       <AnimatePresence>
         {easter && (
           <motion.div className="easter-modal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setEaster(false)} role="presentation">
@@ -164,6 +166,7 @@ export default function App() {
               <p>偷偷藏起來的一句話</p>
               <h2 id="secret-title">妳有被好好放在心上。</h2>
               <span>今天、明天，還有普通的每一天。</span>
+              <a className="secret-music-link" href="#music" onClick={() => setEaster(false)}>去音樂區聽一首歌 <ArrowUpRight size={14} /></a>
             </motion.div>
           </motion.div>
         )}
