@@ -59,8 +59,7 @@ try {
   for (let i = 0; i < agentNames.length; i++) {
     await page.locator('.agent-tab').nth(i).click()
     await page.locator('.agent-copy h3').waitFor()
-    const currentName = await page.locator('.agent-copy h3').textContent()
-    if (currentName?.trim() !== agentNames[i]) throw new Error('Agent switch failed for ' + agentNames[i])
+    await page.waitForFunction(name => document.querySelector('.agent-copy h3')?.textContent?.trim() === name, agentNames[i], { timeout: 7000 })
     await assertImageLoaded(page, '.agent-art img', agentNames[i] + ' portrait')
   }
 
