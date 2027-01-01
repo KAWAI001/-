@@ -68,11 +68,11 @@ try {
   await assertImageLoaded(page, '.duo-sage img', 'SAGE duo portrait')
   await assertImageLoaded(page, '.duo-jett img', 'JETT duo portrait')
   await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /直接衝出去/ }).click()
+  await page.getByRole('button', { name: /保證不再亂跑/ }).click()
   await page.getByRole('button', { name: /再開一局/ }).waitFor()
   await page.getByRole('button', { name: /再開一局/ }).click()
   await page.getByRole('button', { name: 'SAGE，使用復活' }).click()
-  await page.getByRole('button', { name: /請 CHAMBER 幫忙掩護/ }).click()
+  await page.getByRole('button', { name: /請 CHAMBER 幫忙打圓場/ }).click()
   await page.getByRole('button', { name: /再開一局/ }).waitFor()
 
   await page.getByRole('button', { name: /今天很開心/ }).click()
