@@ -2,7 +2,7 @@ export type Agent = {
   name: string; role: string; origin: string; image: string; accent: string;
   personality: string; story: string; quote: string; dossier: string;
 }
-const img = (id: string) => `https://media.valorant-api.com/agents/${id}/fullportrait.png`
+const img = (id: string) => \`https://media.valorant-api.com/agents/\${id}/fullportrait.png\`
 export const agents: Agent[] = [
   { name:'FADE', role:'INITIATOR', origin:'TÜRKIYE', image:img('dade69b4-4f5a-8528-247b-219e5a1facd6'), accent:'#8b9a9e', personality:'沉著、敏銳，習慣從恐懼裡找線索。', story:'來自土耳其的賞金獵人，曾以掌握的祕密追查 VALORANT Protocol。她能將恐懼化為實體般的力量，讓藏起來的真相無處可逃。', quote:'「每個人都有不想面對的夢。」', dossier:'NIGHTMARE / CASE 04' },
   { name:'JETT', role:'DUELIST', origin:'KOREA', image:img('add6443a-41bd-e414-f6ad-e58d267f4e95'), accent:'#b8d6dc', personality:'俐落、愛開玩笑，想到就做。', story:'來自韓國的風之特務。她的速度與自信讓她總是衝在最前面，但她也曾因過去事件而被誤解。', quote:'「來追我啊。」', dossier:'WIND / CASE 07' },
@@ -16,10 +16,9 @@ export const praise = [
   '妳認真做自己的樣子，很好看。','就算今天普通，也不代表今天沒有價值。','妳可以慢慢來，真的沒關係。','記得把一點溫柔也留給自己。'
 ]
 export const comfort: Record<string,string[]> = {
-  HAPPY:['那就讓今天的快樂持續久一點吧！','把今天的小確幸偷偷收藏起來。'],
-  NORMAL:['平凡的一天也值得被好好珍惜。','普通也很好，妳不必每天都很精彩。'],
-  TIRED:['辛苦了，今天可以先休息。','不用把所有事情今天做完，慢慢來。'],
-  SAD:['不用急著開心起來，妳值得被溫柔對待。','現在的心情也值得被接住，不必假裝沒事。'],
-  "DON'T WANT TO TALK":['那就什麼都不說，安靜待一會也很好。','不用解釋。這裡可以只是安靜的一頁。']
+  '今天很開心':['那就讓今天的快樂持續久一點吧！','把今天的小確幸偷偷收藏起來。'],
+  '普通的一天':['平凡的一天也值得被好好珍惜。','普通也很好，妳不必每天都很精彩。'],
+  '有點累':['辛苦了，今天可以先休息。','不用把所有事情今天做完，慢慢來。'],
+  '心情低低的':['不用急著開心起來，妳值得被溫柔對待。','現在的心情也值得被接住，不必假裝沒事。'],
+  '暫時不想說話':['那就什麼都不說，安靜待一會也很好。','不用解釋。這裡可以只是安靜的一頁。']
 }
-export const duoLines = ['這局可以輸，但不能不跟妳雙排。','妳負責復活，我負責再次倒地。','我每次都死，但妳每次都救我。','這次我保證……好啦，先別相信我。','CHAMBER：我是不是該重新評估隊友？']
