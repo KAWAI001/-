@@ -87,10 +87,18 @@ try {
   await page.getByRole('button', { name: /再給我一句/ }).click()
   await page.waitForFunction(previous => document.querySelector('.mood-note p')?.textContent !== previous, firstMoodNote)
 
+  await page.locator('#music').scrollIntoViewIfNeeded()
+  await page.locator('.music-artist-frame iframe').waitFor({ state: 'attached' })
+  if (await page.locator('.music-track').count() !== 7) throw new Error('Expected seven XXXTENTACION track choices.')
+  if (!(await page.locator('.music-track').first().getAttribute('aria-pressed') === 'true')) throw new Error('Moonlight should be the default selected track.')
+  await page.getByRole('button', { name: /SAD!/ }).click()
+  if (!(await page.locator('.music-track').nth(1).getAttribute('aria-pressed') === 'true')) throw new Error('Track selection did not update.')
   await page.getByRole('button', { name: /開啟 Spotify 播放器/ }).click()
   await page.locator('.spotify-embed iframe').waitFor({ state: 'visible' })
-  await page.getByRole('button', { name: /收起播放器/ }).click()
+  if (!(await page.locator('.spotify-embed iframe').getAttribute('src'))?.includes('3ee8Jmje8o58CHK66QrVC2')) throw new Error('Spotify embed did not switch to the selected SAD! track.')
+  await page.getByRole('button', { name: /收起 Spotify 播放器/ }).click()
   if (await page.locator('.spotify-embed iframe').count()) throw new Error('Spotify iframe did not close.')
+  await page.locator('.music-stamp').waitFor({ state: 'visible' })
 
   await page.getByRole('button', { name: /慢慢打開/ }).click()
   await page.locator('.letter-body').waitFor({ state: 'visible' })
@@ -104,6 +112,13 @@ try {
   await page.getByRole('button', { name: /關閉彩蛋/ }).click()
   await page.getByRole('dialog').waitFor({ state: 'detached' })
   if (await page.getByRole('dialog').count()) throw new Error('Easter egg close action failed.')
+  await page.keyboard.press('x')
+  await page.keyboard.press('x')
+  await page.keyboard.press('x')
+  await page.getByRole('dialog').waitFor({ state: 'visible' })
+  await page.getByRole('link', { name: /去音樂區聽一首歌/ }).click()
+  await page.getByRole('dialog').waitFor({ state: 'detached' })
+  if (new URL(page.url()).hash !== '#music') throw new Error('Music-themed easter egg link did not navigate to the music section.')
 
   if (failures.length) throw new Error(failures.join('\n'))
 
