@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d18">
+<title>給陳新帝的一點點可愛</title>
+<style>
+:root{color-scheme:dark;--bg:#100d18;--panel:#1b1626;--pink:#ff83b7;--lav:#b9a4ff;--muted:#bcb3c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 12% 8%,#4a244b 0,transparent 32%),radial-gradient(circle at 90% 35%,#242c54 0,transparent 30%),var(--bg);color:#fff;font-family:ui-rounded,"Noto Sans TC",system-ui,sans-serif;min-height:100vh}
+main{width:min(980px,92%);margin:auto;padding:46px 0 70px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.85rem;letter-spacing:.12em}.pill{border:1px solid #ffffff2b;border-radius:99px;padding:8px 13px}
+.hero{text-align:center;padding:80px 12px 62px}.spark{font-size:2rem;animation:float 3s ease-in-out infinite}.eyebrow{color:var(--pink);letter-spacing:.22em;font-size:.8rem;font-weight:800}.hero h1{font-size:clamp(2.7rem,8vw,5.7rem);line-height:1.08;margin:16px 0;background:linear-gradient(100deg,#fff,#ff9ac5 48%,#c1aaff);background-clip:text;color:transparent}.hero p{color:#d8cddd;font-size:1.08rem;line-height:1.8;max-width:590px;margin:0 auto}.btn{border:0;border-radius:14px;padding:14px 20px;background:linear-gradient(110deg,#ff80b5,#a98cff);color:#1b1020;font-weight:900;font-size:1rem;cursor:pointer;box-shadow:0 10px 30px #ff83b733;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.hero .btn{margin-top:28px}
+section{margin:28px 0}.section-title{font-size:1.35rem;margin:0 0 16px}.sub{color:var(--muted);margin:-7px 0 18px;font-size:.92rem}.panel{background:#1b1626d9;border:1px solid #ffffff17;border-radius:24px;padding:24px;box-shadow:0 20px 60px #0003}.compliment{text-align:center;min-height:150px;display:grid;place-items:center}.compliment strong{font-size:clamp(1.3rem,4vw,2rem);color:#ffc0d9;line-height:1.6}.small{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.agent{padding:17px;border-radius:18px;background:linear-gradient(145deg,#30223b,#201d32);border:1px solid #ffffff12;cursor:pointer;text-align:left;color:white;transition:.2s}.agent:hover,.agent.active{transform:translateY(-3px);border-color:var(--pink);background:linear-gradient(145deg,#4a2947,#282440)}.agent b{display:block;font-size:1.12rem;margin:8px 0 5px}.agent span{font-size:.78rem;color:#cbbfd5}.agent .symbol{font-size:1.65rem}.agent-note{margin-top:14px;color:#e7dced;min-height:28px}
+.music{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.disc{width:70px;height:70px;border-radius:50%;background:repeating-radial-gradient(circle,#21182a 0 4px,#3c2a48 5px 7px);border:5px solid #a98cff;display:grid;place-items:center;animation:spin 8s linear infinite}.disc span{background:var(--pink);width:13px;height:13px;border-radius:50%}.music-copy{flex:1;min-width:190px}.music-copy b{font-size:1.05rem}.music-copy p{color:var(--muted);margin:6px 0 0;font-size:.9rem;line-height:1.6}
+.counter{text-align:center}.count{font-size:3.4rem;font-weight:900;color:var(--pink);font-variant-numeric:tabular-nums}.footer{text-align:center;color:#a99fb4;font-size:.82rem;padding-top:35px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:#fff;color:#211528;padding:12px 18px;border-radius:14px;font-weight:800;pointer-events:none;transition:.25s;box-shadow:0 8px 35px #0006}#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){main{padding-top:25px}.hero{padding:65px 5px 45px}.panel{padding:19px}.top{font-size:.72rem}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><span>✦ A LITTLE PAGE FOR YOU</span><span class="pill">made with care ♡</span></div>
+ <header class="hero">
+  <div class="spark">✧ ˚　⋆｡♡｡⋆　˚ ✧</div>
+  <div class="eyebrow">SPECIAL DELIVERY</div>
+  <h1>陳新帝<br>今天也超可愛。</h1>
+  <p>這個小角落沒有什麼大事，只有一些想讓妳知道的小事：<br>妳很可愛，而且值得被好好對待。</p>
+  <button class="btn" id="surprise">點我收下一份小驚喜 ✨</button>
+ </header>
+
+ <section>
+  <h2 class="section-title">💌 今日份可愛認證</h2>
+  <div class="panel compliment"><strong id="compliment">陳新帝可愛這件事，已經是公認事實。</strong></div>
+ </section>
+
+ <section>
+  <h2 class="section-title">🎮 特戰小隊：新帝的主場</h2>
+  <p class="sub">點選角色，看看今天的專屬稱號。</p>
+  <div class="grid" id="agents">
+   <button class="agent" data-name="FADE" data-note="神秘感拉滿，氣場一出場就到位。"><span class="symbol">🌙</span><b>FADE</b><span>神秘氣場擔當</span></button>
+   <button class="agent" data-name="JETT" data-note="俐落又有活力，想做的事就勇敢衝。"><span class="symbol">🌪️</span><b>JETT</b><span>靈動速度擔當</span></button>
+   <button class="agent" data-name="OMEN" data-note="安靜又有自己的風格，酷得很有特色。"><span class="symbol">🌌</span><b>OMEN</b><span>酷酷神秘擔當</span></button>
+   <button class="agent" data-name="REYNA" data-note="自信又有氣勢，登場就是焦點。"><span class="symbol">🖤</span><b>REYNA</b><span>自信女王擔當</span></button>
+   <button class="agent" data-name="SAGE" data-note="溫柔又可靠，總能帶來安心的感覺。"><span class="symbol">❄️</span><b>SAGE</b><span>溫柔守護擔當</span></button>
+  </div>
+  <p class="agent-note" id="agentNote">選一位特務，解鎖她的今日稱號 ♡</p>
+ </section>
+
+ <section>
+  <h2 class="section-title">🎧 一點音樂氛圍</h2>
+  <div class="panel music">
+   <div class="disc"><span></span></div>
+   <div class="music-copy"><b>XXXTENTACION mood</b><p>留給喜歡的旋律一點位置。放上妳喜歡的歌，讓今天有自己的節奏。</p></div>
+   <a class="btn" href="https://www.youtube.com/results?search_query=XXXTENTACION" target="_blank" rel="noopener noreferrer" style="text-decoration:none">去聽喜歡的歌 ↗</a>
+  </div>
+ </section>
+
+ <section>
+  <h2 class="section-title">🌷 可愛值累積中</h2>
+  <div class="panel counter"><div class="count" id="count">0</div><p class="small">點下面的按鈕，讓可愛值一直增加（雖然本來就滿分了）。</p><button class="btn" id="add">+1 可愛值</button></div>
+ </section>
+ <footer class="footer">給陳新帝的小小網站　✦　希望妳今天有好心情</footer>
+</main>
+<div id="toast" role="status" aria-live="polite">妳真的很可愛！♡</div>
+<script>
+const lines=["陳新帝可愛這件事，已經是公認事實。","提醒一下：妳今天也很值得被稱讚。","可愛不是偶爾，是妳的日常技能。","希望今天有很多小事讓妳開心。","妳的存在，就是很棒的一件事。","今天也請記得對自己好一點。"];
+let line=0,count=0,timer;
+const compliment=document.querySelector("#compliment"),toast=document.querySelector("#toast");
+function pop(message){toast.textContent=message;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
+document.querySelector("#surprise").addEventListener("click",()=>{line=(line+1)%lines.length;compliment.textContent=lines[line];pop("驚喜送達！今天也要開心 ♡")});
+document.querySelectorAll(".agent").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".agent").forEach(c=>c.classList.remove("active"));card.classList.add("active");document.querySelector("#agentNote").textContent=card.dataset.name+"： "+card.dataset.note}));
+document.querySelector("#add").addEventListener("click",()=>{count++;document.querySelector("#count").textContent=count;pop("可愛值 +1！目前 "+count+" 點 ♡")});
+</script>
+</body>
+</html>
