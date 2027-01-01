@@ -2,7 +2,6 @@ import { useState, type CSSProperties } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { agents } from '../data'
 import SectionTitle from './SectionTitle'
-import { X } from 'lucide-react'
 export default function AgentArchive() {
  const [selected,setSelected]=useState(0)
  const agent=agents[selected]
