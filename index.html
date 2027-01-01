@@ -26,6 +26,24 @@ header{padding:23px 0 12px;border-bottom:1px solid var(--ink);display:flex;justi
 .game{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);padding:20px}.score{font-family:"Courier New",monospace;font-size:48px;color:var(--red);line-height:1}.score-label{font-size:12px;color:var(--muted)}.game button{border:1px solid var(--ink);background:transparent;padding:11px 16px}.game button:hover{background:var(--ink);color:var(--paper)}
 footer{border-top:1px solid var(--ink);padding:25px 0 45px;display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:11px "Courier New",monospace;letter-spacing:.04em}
 @media(max-width:650px){.hero{grid-template-columns:1fr;padding:48px 0 35px}.scribble{width:105px;height:105px;justify-self:start;font-size:10px;margin-left:8px}.scribble b{font-size:21px}.agents{grid-template-columns:repeat(2,1fr)}.agent img{height:175px}.moods{grid-template-columns:1fr}.praise-box{align-items:flex-start;flex-direction:column}.music{grid-template-columns:75px 1fr}.record{width:72px;height:72px}header{align-items:flex-start;flex-direction:column}.game{align-items:flex-start;flex-direction:column}footer{flex-direction:column}}
+
+/* duo revive mini-game */
+.duo{background:#d9d4ca;border:1px solid var(--line);padding:20px}
+.duo-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px}
+.duo-names{font-family:"Courier New",monospace;font-size:13px;font-weight:bold;letter-spacing:.05em}
+.duo-names span{color:var(--red);padding:0 5px}
+.duo-stage{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo-side{background:var(--card);padding:17px 13px;text-align:center;border:1px solid var(--line)}
+.duo-side .emoji{font-size:34px;display:block;margin-bottom:5px}
+.duo-side b{font-family:"Courier New",monospace;font-size:15px}
+.duo-side small{display:block;color:var(--muted);font-size:11px}
+.duo-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.duo-actions button{background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:11px 15px}
+.duo-actions button.secondary{background:transparent;color:var(--ink)}
+.duo-actions button:hover{background:var(--red);border-color:var(--red);color:white}
+.duo-log{margin-top:13px;padding:14px;background:#eee9df;min-height:58px;border-left:3px solid var(--red);font-size:14px}
+@media(max-width:650px){.duo-top{align-items:flex-start;flex-direction:column}.duo-stage{gap:7px}.duo-side{padding:13px 7px}}
+
 </style>
 </head>
 <body>
@@ -41,9 +59,22 @@ footer{border-top:1px solid var(--ink);padding:25px 0 45px;display:flex;justify-
 <button class="agent" data-name="REYNA" data-line="REYNA：別把自己的光芒藏起來。妳值得站在自己喜歡的位置。"><img loading="lazy" src="https://media.valorant-api.com/agents/a3bfb853-43b2-7238-a4f1-ad90e9e46bcc/fullportrait.png" alt="REYNA"><span class="agent-label"><b>REYNA</b><small>THE EMPRESS</small></span></button>
 <button class="agent" data-name="SAGE" data-line="SAGE：記得照顧好自己。休息不是偷懶，是很重要的事。"><img loading="lazy" src="https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png" alt="SAGE"><span class="agent-label"><b>SAGE</b><small>THE HEALER</small></span></button>
 </div><div class="agent-quote" id="agentQuote">選一位特務，看看她／他想說什麼。</div></section>
-<section class="section"><div class="section-head"><span class="num">04</span><h3>有些話，想讓妳知道。</h3></div><div class="praise-box"><strong id="praise">妳不用特別做什麼，就已經是很值得被喜歡的人。</strong><button class="plain-btn" id="next">換一句　↻</button></div></section>
-<section class="section"><div class="section-head"><span class="num">05</span><h3>留一首歌給妳。</h3></div><div class="music"><div class="record"></div><div><h4>XXXTENTACION — MOONLIGHT</h4><p>想聽的時候再播放。這裡不會自己突然出聲。</p><a href="https://www.youtube.com/watch?v=GX8Hg6kWQYI" target="_blank" rel="noopener">OPEN ON YOUTUBE ↗</a></div></div><iframe class="video" src="https://www.youtube-nocookie.com/embed/GX8Hg6kWQYI?rel=0" title="XXXTENTACION - MOONLIGHT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>
-<section class="section"><div class="section-head"><span class="num">06</span><h3>無聊的時候，點一下。</h3></div><div class="game"><div><div class="score" id="score">000</div><div class="score-label">欣蒂可愛指數（持續上升中）</div></div><button id="add">+1　點一下</button></div></section>
+
+<section class="section"><div class="section-head"><span class="num">04</span><h3>妳拉我，我又倒了。</h3></div>
+<p class="hint">SAGE × JETT / CHAMBER　—　這大概是我們的排位日常。</p>
+<div class="duo">
+ <div class="duo-top"><div class="duo-names">SAGE <span>+</span> JETT / CHAMBER</div><div class="mono" style="font-size:11px;color:var(--muted)">REVIVE SIMULATOR / 001</div></div>
+ <div class="duo-stage">
+  <div class="duo-side"><span class="emoji">🪽</span><b>SAGE</b><small>負責把人拉起來</small></div>
+  <div class="duo-side"><span class="emoji" id="duoMe">💀</span><b>ME</b><small>JETT / CHAMBER · 又倒了</small></div>
+ </div>
+ <div class="duo-actions"><button id="revive">SAGE：把你復活</button><button class="secondary" id="tryLive">我這次一定活著</button><button class="secondary" id="again">重新開始 ↻</button></div>
+ <div class="duo-log" id="duoLog" aria-live="polite">SAGE 看了看地上的你，決定再給你一次機會。</div>
+</div></section>
+
+<section class="section"><div class="section-head"><span class="num">05</span><h3>有些話，想讓妳知道。</h3></div><div class="praise-box"><strong id="praise">妳不用特別做什麼，就已經是很值得被喜歡的人。</strong><button class="plain-btn" id="next">換一句　↻</button></div></section>
+<section class="section"><div class="section-head"><span class="num">06</span><h3>留一首歌給妳。</h3></div><div class="music"><div class="record"></div><div><h4>XXXTENTACION — MOONLIGHT</h4><p>想聽的時候再播放。這裡不會自己突然出聲。</p><a href="https://www.youtube.com/watch?v=GX8Hg6kWQYI" target="_blank" rel="noopener">OPEN ON YOUTUBE ↗</a></div></div><iframe class="video" src="https://www.youtube-nocookie.com/embed/GX8Hg6kWQYI?rel=0" title="XXXTENTACION - MOONLIGHT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>
+<section class="section"><div class="section-head"><span class="num">07</span><h3>無聊的時候，點一下。</h3></div><div class="game"><div><div class="score" id="score">000</div><div class="score-label">欣蒂可愛指數（持續上升中）</div></div><button id="add">+1　點一下</button></div></section>
 <footer><span>MADE FOR CHEN XINDI, WITH CARE.</span><span>這一頁的主角一直都是妳。 ♡</span></footer>
 </div></main>
 <script>
@@ -53,6 +84,13 @@ document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{do
 document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.agent').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('agentQuote').textContent=b.dataset.line}));
 const lines=['妳不用特別做什麼，就已經是很值得被喜歡的人。','希望妳今天也有一點點開心，哪怕只是很小的一件事。','妳認真做自己的樣子，很好看。','累的時候就休息吧，妳不需要一直很厲害。','世界很大，但像妳這樣的人只有一個。','這頁沒有什麼厲害的功能，只是想讓妳知道：有人很珍惜妳。','今天的結論：陳欣蒂真的很可愛。'];
 let i=0;document.getElementById('next').addEventListener('click',()=>{i=(i+1)%lines.length;document.getElementById('praise').textContent=lines[i]});
+
+let reviveCount=0;
+const duoLog=document.getElementById('duoLog'),duoMe=document.getElementById('duoMe');
+document.getElementById('revive').addEventListener('click',()=>{reviveCount++;duoMe.textContent='🪽';duoLog.textContent=reviveCount===1?'SAGE 花了大招把你拉起來。妳看，這次要活久一點喔！':'SAGE 第 '+reviveCount+' 次把你拉起來：「拜託這次不要又倒了。」';});
+document.getElementById('tryLive').addEventListener('click',()=>{duoMe.textContent='💥';const jokes=['你剛站起來就探頭，下一秒又倒了。SAGE：……我大招不是這樣用的。','你說「這次穩了」，然後立刻被送回觀戰畫面。','SAGE 剛復活完，你又躺回原位。她決定先深呼吸。','JETT 衝太快了！CHAMBER 的槍還沒拿穩，人已經先倒了。'];duoLog.textContent=jokes[Math.floor(Math.random()*jokes.length)];});
+document.getElementById('again').addEventListener('click',()=>{reviveCount=0;duoMe.textContent='💀';duoLog.textContent='重新開始。SAGE 又走到你旁邊：「這次認真活著，好嗎？」';});
+
 let score=0;document.getElementById('add').addEventListener('click',()=>{score++;document.getElementById('score').textContent=String(score).padStart(3,'0')});
 </script>
 </body></html>
