@@ -9,8 +9,8 @@ export default function FinalLetter() {
       <div className="letter-heading"><span className="section-eyebrow">最後，還有一件小事</span><h2>給妳的一封信。</h2></div>
       <div className={open ? 'letter-wrap letter-open' : 'letter-wrap'}>
         <div className="letter-paper">
-          <span className="letter-to">TO. CHEN XIN DI</span>
-          <h3>給新帝：</h3>
+          <span className="letter-to">TO. 陳欣蒂</span>
+          <h3>給陳欣蒂：</h3>
           <AnimatePresence mode="wait">
             {open ? (
               <motion.div key="letter" className="letter-body" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
