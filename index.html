@@ -52,7 +52,7 @@ footer{border-top:1px solid var(--ink);padding:25px 0 45px;display:flex;justify-
 <header><div class="brand">A PAGE FOR XINDI — 2027</div><div class="header-note">這頁只給妳看。　♡</div></header>
 <div class="hero"><div><div class="eyebrow">01 / a little hello</div><h2>今天也<br>喜歡妳。</h2><p>陳欣蒂，歡迎來到這個小小的角落。沒有什麼複雜的東西，只有幾個小互動，和一些想讓妳知道的事。</p></div><div class="scribble"><div><b>♡</b>made with<br>a little care</div></div></div>
 <section class="section"><div class="section-head"><span class="num">02</span><h3>今天過得怎麼樣？</h3></div><p class="hint">選一個吧，我有話想跟妳說。</p><div class="moods"><button class="mood" data-reply="那太好了！希望今天有很多值得記住的小事。繼續開心下去吧。">今天不錯 <span>☀</span></button><button class="mood" data-reply="辛苦了。先休息一下也沒關係，不用每一天都很有精神。">有點疲倦 <span>☁</span></button><button class="mood" data-reply="今天可能不太容易，但妳不用急著變好。希望這一頁能讓妳稍微放鬆一點。">不太順利 <span>☂</span></button></div><div class="reply" id="reply">妳選好之後，這裡會有一句話。</div></section>
-<section class="section"><div class="section-head"><span class="num">03</span><h3>特務小隊，集合。</h3></div><p class="hint">點一位角色，看看今天的留言。</p><div class="agents">
+<section class="section"><div class="section-head"><span class="num">03</span><h3>特務檔案室。</h3></div><p class="hint">點開角色檔案，看看這個世界裡藏著什麼故事。</p><div class="agents">
 <button class="agent" data-name="FADE" data-line="FADE：我看見很多秘密，但有一件事很明顯——妳今天也很值得被好好對待。"><img loading="lazy" src="https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/fullportrait.png" alt="FADE"><span class="agent-label"><b>FADE</b><small>THE HUNTER</small></span></button>
 <button class="agent" data-name="JETT" data-line="JETT：走啦！今天也要帶著自信出發。妳可以的。"><img loading="lazy" src="https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/fullportrait.png" alt="JETT"><span class="agent-label"><b>JETT</b><small>THE DUELIST</small></span></button>
 <button class="agent" data-name="OMEN" data-line="OMEN：即使在最暗的地方，也別忘了妳身上有自己的光。"><img loading="lazy" src="https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/fullportrait.png" alt="OMEN"><span class="agent-label"><b>OMEN</b><small>THE SHADE</small></span></button>
@@ -60,19 +60,7 @@ footer{border-top:1px solid var(--ink);padding:25px 0 45px;display:flex;justify-
 <button class="agent" data-name="SAGE" data-line="SAGE：記得照顧好自己。休息不是偷懶，是很重要的事。"><img loading="lazy" src="https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/fullportrait.png" alt="SAGE"><span class="agent-label"><b>SAGE</b><small>THE HEALER</small></span></button>
 </div><div class="agent-quote" id="agentQuote">選一位特務，看看她／他想說什麼。</div></section>
 
-<section class="section"><div class="section-head"><span class="num">04</span><h3>妳拉我，我又倒了。</h3></div>
-<p class="hint">SAGE × JETT / CHAMBER　—　這大概是我們的排位日常。</p>
-<div class="duo">
- <div class="duo-top"><div class="duo-names">SAGE <span>+</span> JETT / CHAMBER</div><div class="mono" style="font-size:11px;color:var(--muted)">REVIVE SIMULATOR / 001</div></div>
- <div class="duo-stage">
-  <div class="duo-side"><span class="emoji">🪽</span><b>SAGE</b><small>負責把人拉起來</small></div>
-  <div class="duo-side"><span class="emoji" id="duoMe">💀</span><b>ME</b><small>JETT / CHAMBER · 又倒了</small></div>
- </div>
- <div class="duo-actions"><button id="revive">SAGE：把你復活</button><button class="secondary" id="tryLive">我這次一定活著</button><button class="secondary" id="again">重新開始 ↻</button></div>
- <div class="duo-log" id="duoLog" aria-live="polite">SAGE 看了看地上的你，決定再給你一次機會。</div>
-</div></section>
-
-<section class="section"><div class="section-head"><span class="num">05</span><h3>有些話，想讓妳知道。</h3></div><div class="praise-box"><strong id="praise">妳不用特別做什麼，就已經是很值得被喜歡的人。</strong><button class="plain-btn" id="next">換一句　↻</button></div></section>
+<section class="section"><div class="section-head"><span class="num">04</span><h3>今天想怎麼被照顧？</h3></div><div class="praise-box"><strong id="praise">妳不用特別做什麼，就已經是很值得被喜歡的人。</strong><button class="plain-btn" id="next">換一句　↻</button></div></section>
 <section class="section"><div class="section-head"><span class="num">06</span><h3>留一首歌給妳。</h3></div><div class="music"><div class="record"></div><div><h4>XXXTENTACION — MOONLIGHT</h4><p>想聽的時候再播放。這裡不會自己突然出聲。</p><a href="https://www.youtube.com/watch?v=GX8Hg6kWQYI" target="_blank" rel="noopener">OPEN ON YOUTUBE ↗</a></div></div><iframe class="video" src="https://www.youtube-nocookie.com/embed/GX8Hg6kWQYI?rel=0" title="XXXTENTACION - MOONLIGHT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></section>
 <section class="section"><div class="section-head"><span class="num">07</span><h3>無聊的時候，點一下。</h3></div><div class="game"><div><div class="score" id="score">000</div><div class="score-label">欣蒂可愛指數（持續上升中）</div></div><button id="add">+1　點一下</button></div></section>
 <footer><span>MADE FOR CHEN XINDI, WITH CARE.</span><span>這一頁的主角一直都是妳。 ♡</span></footer>
@@ -82,6 +70,12 @@ const intro=document.getElementById('intro'),main=document.getElementById('main'
 document.getElementById('enter').addEventListener('click',()=>{intro.classList.add('out');main.classList.add('ready');setTimeout(()=>intro.classList.add('hidden'),650)});
 document.querySelectorAll('.mood').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mood').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('reply').textContent=b.dataset.reply}));
 document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.agent').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('agentQuote').textContent=b.dataset.line}));
+const comfortLines={
+'哄哄我':['今天不開心也沒關係，妳不用一直當那個很堅強的人。','先把今天過完就好，其他的事可以明天再想。','妳值得被認真聽見，也值得有人溫柔地對待。'],
+'轉換心情':['小任務：找一首喜歡的歌，或去看一段讓妳會笑的影片。今天先給自己一點小休息。','隨機提醒：妳的可愛沒有因為今天心情不好就暫停營業。','今天的任務不是變得超開心，是找到一件小小舒服的事。'],
+'安靜一下':['那我們就不急著說話。喝點水、找個舒服的位置，慢慢來就好。','不用回覆任何人，也不用解釋。給自己一點空間吧。','我把這個小角落留給妳。等妳準備好了，再繼續今天。']
+};
+document.querySelectorAll('.comfort').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.comfort').forEach(x=>x.classList.remove('on'));b.classList.add('on');const arr=comfortLines[b.dataset.kind];document.getElementById('comfortReply').textContent=arr[Math.floor(Math.random()*arr.length)]}));
 const lines=['妳不用特別做什麼，就已經是很值得被喜歡的人。','希望妳今天也有一點點開心，哪怕只是很小的一件事。','妳認真做自己的樣子，很好看。','累的時候就休息吧，妳不需要一直很厲害。','世界很大，但像妳這樣的人只有一個。','這頁沒有什麼厲害的功能，只是想讓妳知道：有人很珍惜妳。','今天的結論：陳欣蒂真的很可愛。'];
 let i=0;document.getElementById('next').addEventListener('click',()=>{i=(i+1)%lines.length;document.getElementById('praise').textContent=lines[i]});
 
