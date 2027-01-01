@@ -1,0 +1,6 @@
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { LockKeyhole, MailOpen } from 'lucide-react'
+export default function FinalLetter(){const [open,setOpen]=useState(false)
+ return <section id="letter" className="letter-section"><div className="letter-top"><span className="micro">08 / PRIVATE CORRESPONDENCE</span><span className="micro">ONE LAST THING.</span></div><h2>ONE LAST<br/><em>THING.</em></h2><div className="letter-wrap"><div className="letter-seal">C<br/>X</div><div className="letter-paper"><span className="micro">TO. CHEN XIN DI</span><h3>給新帝：</h3><AnimatePresence mode="wait">{open?<motion.div key="letter" initial={{opacity:0}} animate={{opacity:1}} className="letter-body"><p>其實做這個網站沒有什麼特別的原因。</p><p>只是希望妳在某些不太開心的日子裡，可以打開這裡，看到一些讓妳笑出來的東西。</p><p>妳不用每天都開心，也不用一直假裝沒事。</p><p>希望妳可以好好照顧自己。</p><p>還有，妳真的很可愛。</p><p>這件事請不要忘記。</p><span className="letter-sign">— 給妳的一個小世界</span></motion.div>:<div className="letter-locked"><LockKeyhole size={20}/><p>這封信還沒拆開。</p><button onClick={()=>setOpen(true)}><MailOpen size={15}/> OPEN LETTER</button></div>}</AnimatePresence></div></div></section>
+}
